@@ -1,103 +1,61 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { Home, BarChart2, Settings, List, DollarSign, Wallet, Users, AppWindow } from "lucide-react";
+
+export default function Dashboard() {
+  const cards = [
+    { title: "Lotteries amount (Sell)", value: "0.00", icon: <DollarSign size={28} /> },
+    { title: "Paid winning amount", value: "0.00", icon: <Wallet size={28} /> },
+    { title: "Total Paid", value: "0.00", icon: <Wallet size={28} /> },
+    { title: "Commission", value: "0.00", icon: <Users size={28} /> },
+    { title: "Advance", value: "0.00", icon: <DollarSign size={28} /> },
+    { title: "Balance", value: "0.00", icon: <Wallet size={28} /> },
+    { title: "App", value: "0.00", icon: <AppWindow size={28} /> },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      {/* Header */}
+      <header className="bg-orange-500 text-white py-4 px-6 flex justify-between items-center shadow-md">
+        <h1 className="text-xl font-bold">ADMIN</h1>
+        <div className="flex gap-4">
+          <button className="relative">
+            <span className="absolute -top-1 -right-2 bg-red-600 text-xs text-white rounded-full w-5 h-5 flex items-center justify-center">0</span>
+            🔔
+          </button>
+        </div>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* Dashboard Content */}
+      <main className="flex-1 p-6">
+        <div className="grid gap-6 
+                        grid-cols-1 
+                        sm:grid-cols-2 
+                        md:grid-cols-3 
+                        lg:grid-cols-4 
+                        xl:grid-cols-5">
+          {cards.map((card, index) => (
+            <div
+              key={index}
+              className="bg-orange-500 text-white rounded-xl shadow-md p-6 flex flex-col items-center justify-center hover:scale-105 transition"
+            >
+              <div className="mb-3">{card.icon}</div>
+              <h2 className="text-lg font-semibold text-center">{card.title}</h2>
+              <p className="text-xl font-bold mt-2">{card.value}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Refresh */}
+        <div className="text-center mt-6">
+          <button className="text-orange-600 font-medium hover:underline">
+            Refresh Page
+          </button>
         </div>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+      {/* Bottom Nav */}
+     
     </div>
   );
 }
